@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madani Qaida Quest · Student Login</title>
+<style>
+:root{--navy:#123f78;--blue:#1675c9;--gold:#e5b94f;--cream:#fff9e9;--ink:#173b5b;--muted:#61778a;--green:#16734d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(150deg,#eaf5ff,#fff9e9 65%,#e8f5e9);display:flex;align-items:center;justify-content:center;padding:22px}
+.shell{width:min(100%,440px)}.top{text-align:center;margin-bottom:18px}.mark{width:84px;height:84px;border-radius:26px;margin:auto;background:linear-gradient(145deg,#0b64b8,#123f78);display:grid;place-items:center;color:white;font-size:43px;box-shadow:0 9px 22px #164e8733;border:3px solid #f1d17a}.top h1{font-size:27px;line-height:1.1;margin:12px 0 5px;color:var(--navy)}.top p{margin:0;color:var(--muted);font-size:14px}.card{background:#ffffffed;border:1px solid #d7e4e9;border-radius:24px;padding:25px;box-shadow:0 18px 45px #214b7020}.greeting{text-align:center;margin-bottom:20px}.greeting h2{font-size:21px;margin:0 0 5px;color:var(--green)}.greeting p{font-size:14px;color:var(--muted);margin:0}.field{margin:15px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field input{width:100%;font:inherit;font-size:18px;padding:14px 15px;border:1.5px solid #c8d9e5;border-radius:13px;background:#fbfdff;color:var(--ink);outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1675c91c}.pin{letter-spacing:.42em;font-variant-numeric:tabular-nums}.hint{font-size:12px;color:var(--muted);margin:7px 2px 0}.btn{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#1683d8,#075cae);color:#fff;font:inherit;font-weight:800;font-size:16px;box-shadow:0 5px 0 #064b8d;cursor:pointer;margin-top:8px}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #064b8d}.help{margin:18px 0 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.5}.help strong{color:var(--navy)}.notice{display:none;margin-top:15px;padding:12px;border-radius:12px;background:#fff4db;color:#76551a;font-size:13px}.foot{text-align:center;color:#718393;font-size:12px;margin-top:18px}.back{display:inline-block;color:var(--navy);font-weight:700;text-decoration:none;margin-top:18px}.back:hover{text-decoration:underline}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="mark" aria-hidden="true">📖</div><h1>Madani Qaida Quest</h1><p>Learn • Practise • Grow</p></header>
+<section class="card" aria-labelledby="loginTitle"><div class="greeting"><h2 id="loginTitle">Assalamu Alaikum!</h2><p>Welcome back, young learner. Ready for today's Qaida journey?</p></div>
+<form id="loginForm"><div class="field"><label for="username">Student username</label><input id="username" name="username" autocomplete="username" placeholder="Enter the username your teacher gave you" required maxlength="40"></div>
+<div class="field"><label for="pin">4-digit PIN</label><input class="pin" id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="••••" required aria-describedby="pinHint"><p class="hint" id="pinHint">Your PIN is given to you by your teacher.</p></div>
+<button class="btn" type="submit">Log in and start learning&nbsp; ›</button></form>
+<div class="notice" id="notice" role="status">This is the student login screen prototype. Student accounts and PIN verification will be connected to the secure teacher-managed account system in the next development step. No login details have been saved.</div>
+<p class="help"><strong>Need help logging in?</strong><br>Ask your Madrasah teacher to check your username or reset your PIN.</p></section>
+<div style="text-align:center"><a class="back" href="madani-qaida-quest-welcome-v6-brother-ibrahim-blue-character.html">← Back to welcome screen</a></div>
+<footer class="foot">Made for young learners · Madani Qaida Quest</footer>
+</main><script>
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const u=document.getElementById('username').value.trim();const p=document.getElementById('pin').value;if(!u||!/^\d{4}$/.test(p)){return;}document.getElementById('notice').style.display='block';});
+</script></body></html>
