@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Dashboard | Madani Qaida Quest</title>
+<style>
+:root{--navy:#123d70;--blue:#1c5b9b;--ink:#18324d;--muted:#64748b;--line:#d9e5f2}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf4ff,#fff8e7);padding:22px 16px}.wrap{width:min(100%,980px);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--navy);color:white;font-size:26px}.brand h1{margin:0;color:var(--navy);font-size:clamp(1.35rem,4vw,2rem)}.brand p{margin:2px 0 0;color:var(--muted);font-size:.9rem}.logout{border:1px solid #cbd8e6;border-radius:10px;background:white;color:var(--navy);font:650 .9rem system-ui;padding:10px 14px;cursor:pointer}.hero{background:var(--navy);color:white;border-radius:22px;padding:24px;margin-bottom:18px}.hero h2{margin:0 0 6px;font-size:1.55rem}.hero p{margin:0;color:#e1edfa;line-height:1.5}.panel{background:#ffffffed;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 12px 36px #173e6810}.panel h3{margin:0 0 14px;color:var(--navy)}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.meta div,.stat{background:#f4f8fc;border:1px solid #e3edf6;border-radius:13px;padding:14px;min-width:0}.meta small,.stat small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:5px}.meta strong{overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat b{font-size:1.65rem;color:var(--navy)}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.action{border:1px solid #d9e5f2;background:white;border-radius:14px;padding:16px;text-align:left;color:var(--ink)}.action b{display:block;color:var(--navy);margin-bottom:5px}.action span{font-size:.85rem;color:var(--muted);line-height:1.4}.pill{display:inline-block;border-radius:30px;background:#e9f5ed;color:#17633b;padding:5px 10px;font-size:.78rem;font-weight:700}.notice{background:#fff6dc;border:1px solid #ead59b;border-radius:13px;padding:14px;color:#6b5420;line-height:1.5;font-size:.9rem}.status{padding:14px;border-radius:12px;background:#eef5ff;color:#174575;line-height:1.5;overflow-wrap:anywhere}.error{background:#fff0f0;color:#9d2b2b}.back{display:inline-block;margin:8px 0 20px;color:var(--blue);font-weight:650;text-decoration:none}
+@media(max-width:650px){.top{align-items:flex-start}.meta{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">🏫</div><div><h1>Teacher Dashboard</h1><p>Madani Qaida Quest</p></div></div><button class="logout" id="logout">Log out</button></header>
+<section class="hero"><h2>Assalamu Alaikum!</h2><p>Welcome to your Madani Qaida Quest workspace. This is the first version of your teacher dashboard.</p></section>
+<div id="status" class="status">Checking your secure sign-in…</div>
+<section class="panel" id="workspacePanel" hidden><h3>Your Madrasah <span class="pill">Workspace owner</span></h3><div class="meta"><div><small>Madrasah / Mosque</small><strong id="schoolName">Loading…</strong></div><div><small>Town / City</small><strong id="schoolTown">—</strong></div><div><small>Postcode</small><strong id="schoolPostcode">—</strong></div></div></section>
+<section class="panel"><h3>Workspace overview</h3><div class="stats"><div class="stat"><small>Classes</small><b id="classCount">—</b></div><div class="stat"><small>Students</small><b id="studentCount">—</b></div></div></section>
+<section class="panel"><h3>Manage your Madrasah</h3><div class="actions"><div class="action"><b>📚 Classes</b><span>Class creation and teacher assignment are coming next.</span></div><div class="action"><b>👩‍🎓 Students</b><span>Secure student accounts and PIN management are not enabled yet.</span></div><div class="action"><b>🤝 Staff</b><span>Teacher invitations and staff permissions are coming next.</span></div></div></section>
+<div class="notice"><strong>Early access and safeguarding:</strong> This dashboard currently shows your signed-in account and workspace information only. Class and student management are not enabled. Do not enter or upload children's personal information until safeguarding, privacy, access controls and the complete student-account process have been reviewed and tested.</div>
+<a class="back" href="madani-qaida-quest-teacher-portal-v1.html">← Teacher Portal</a>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://hedvsfuqcyusuoaybsdt.supabase.co','sb_publishable_vIEBUp64Nvt_nyWgfYN8sA__C_651Bw',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+const status=document.getElementById('status');
+function fail(message){status.textContent=message;status.className='status error';}
+async function start(){
+ try{
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError)throw authError;
+  if(!user){location.replace('teacher-login.html');return;}
+  status.textContent='Signed in as '+(user.email||'teacher')+'. Loading your Madrasah workspace…';
+  const {data:members,error:memberError}=await supabase.from('madrasah_members').select('madrasah_id, role').eq('user_id',user.id);
+  if(memberError)throw memberError;
+  if(!members||members.length===0){status.textContent='Your account is signed in, but no Madrasah membership was found. Please return to registration or contact the project administrator.';return;}
+  const ids=[...new Set(members.map(m=>m.madrasah_id).filter(Boolean))];
+  const {data:schools,error:schoolError}=await supabase.from('madrasahs').select('id,name,town,postcode').in('id',ids);
+  if(schoolError)throw schoolError;
+  const school=schools?.[0];
+  if(!school){status.textContent='Your membership was found, but the workspace details could not be loaded. Please contact the project administrator.';return;}
+  document.getElementById('schoolName').textContent=school.name||'Madrasah';
+  document.getElementById('schoolTown').textContent=school.town||'—';
+  document.getElementById('schoolPostcode').textContent=school.postcode||'Not provided';
+  document.getElementById('workspacePanel').hidden=false;
+  const {count:classes,error:classError}=await supabase.from('classes').select('id',{count:'exact',head:true}).eq('madrasah_id',school.id);
+  const {count:students,error:studentError}=await supabase.from('students').select('id',{count:'exact',head:true}).eq('madrasah_id',school.id);
+  if(classError||studentError){document.getElementById('classCount').textContent='—';document.getElementById('studentCount').textContent='—';}
+  else{document.getElementById('classCount').textContent=String(classes??0);document.getElementById('studentCount').textContent=String(students??0);}
+  status.textContent='You are securely signed in as '+(user.email||'teacher')+'. Your workspace is connected.';
+  status.className='status';
+ }catch(error){fail(error?.message||'Could not load your dashboard. Please refresh or sign in again.');}
+}
+document.getElementById('logout').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){fail(error.message);return;}location.href='teacher-login.html';});
+start();
+</script></body></html>
