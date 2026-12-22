@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register your Madrasah | Madani Qaida Quest</title>
+<style>
+:root{--navy:#123d70;--blue:#1c5b9b;--gold:#d5a638;--ink:#18324d;--muted:#64748b;--line:#d9e5f2;--green:#17633b;--red:#9d2b2b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf4ff,#fff8e7);padding:24px 16px}
+.wrap{width:min(100%,720px);margin:0 auto}.brand{text-align:center;margin:8px 0 22px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--navy);color:white;font-size:29px;box-shadow:0 8px 24px #123d7025}.brand h1{margin:11px 0 4px;color:var(--navy);font-size:clamp(1.65rem,5vw,2.2rem)}.brand p{margin:0;color:var(--muted)}
+.panel{background:#ffffffed;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 48px #173e6815}.panel h2{margin:0 0 7px;color:var(--navy)}.intro{color:var(--muted);line-height:1.5;margin:0 0 22px}.section{margin:23px 0 12px;color:var(--navy);font-size:1rem;border-bottom:1px solid #e8eef5;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.field.full{grid-column:1/-1}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px}input,select{width:100%;border:1.5px solid #cbd8e6;border-radius:11px;padding:12px 13px;font:inherit;background:white;color:var(--ink);min-height:47px}input:focus,select:focus{outline:3px solid #d5a63855;border-color:var(--blue)}.hint{font-size:.78rem;color:var(--muted);margin:5px 0 0;line-height:1.4}.check{display:flex;gap:10px;align-items:flex-start;font-size:.87rem;line-height:1.45;color:var(--ink);margin:18px 0}.check input{width:18px;height:18px;min-height:18px;margin-top:2px;flex:0 0 auto}
+.btn{width:100%;border:0;border-radius:12px;background:var(--navy);color:white;padding:14px 18px;font:700 1rem system-ui;cursor:pointer}.btn:hover{background:var(--blue)}.btn:disabled{opacity:.65;cursor:wait}.notice{margin-top:17px;padding:13px 15px;border-radius:13px;background:#fff6dc;border:1px solid #ead59b;color:#6b5420;font-size:.86rem;line-height:1.5}.back{display:inline-block;margin-top:18px;color:var(--blue);text-decoration:none;font-weight:650}.back:hover{text-decoration:underline}.status{display:none;margin-top:14px;padding:13px 14px;border-radius:10px;background:#eef5ff;color:#174575;font-size:.9rem;line-height:1.5;white-space:pre-wrap}.status.error{background:#fff0f0;color:var(--red)}.status.success{background:#edf8f0;color:var(--green)}.step{display:none}.step.active{display:block}.signed{font-size:.88rem;color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><div class="mark">🏫</div><h1>Register your Madrasah</h1><p>Join the Madani Qaida Quest learning community</p></header>
+<section class="panel">
+<div id="signupStep" class="step active">
+<h2>Create a teacher account</h2>
+<p class="intro">First, create your secure teacher login. We'll send a verification link to your email address. After verifying, return here to create your Madrasah workspace.</p>
+<form id="signupForm">
+<h3 class="section">Main teacher details</h3>
+<div class="grid">
+<div class="field"><label for="fullname">Full name *</label><input id="fullname" name="fullname" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
+<div class="field"><label for="role">Your role *</label><select id="role" name="role" required><option value="">Choose your role</option><option>Teacher</option><option>Head teacher</option><option>Madrasah administrator</option><option>Imam</option></select></div>
+<div class="field full"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><p class="hint">Use an email address you can open to verify your account.</p></div>
+<div class="field"><label for="password">Password *</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters"><p class="hint">Use at least 12 characters.</p></div>
+<div class="field"><label for="confirm">Confirm password *</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" required placeholder="Enter password again"></div>
+</div>
+<label class="check"><input type="checkbox" id="agree" required><span>I confirm that I am authorised to register a Madrasah and understand that the platform's terms and privacy notice must be reviewed before real student information is added.</span></label>
+<button class="btn" id="signupButton" type="submit">Create teacher account</button>
+</form>
+</div>
+<div id="workspaceStep" class="step">
+<h2>Create your Madrasah workspace</h2>
+<p class="intro">Your teacher email has been verified. Add your Madrasah details below to create its private workspace.</p>
+<p class="signed" id="signedEmail"></p>
+<form id="workspaceForm">
+<h3 class="section">Madrasah details</h3>
+<div class="grid">
+<div class="field full"><label for="madrasah">Madrasah / Mosque name *</label><input id="madrasah" name="madrasah" autocomplete="organization" required maxlength="150" placeholder="e.g. Madrasah Tul Madinah"></div>
+<div class="field"><label for="town">Town or city *</label><input id="town" name="town" autocomplete="address-level2" required maxlength="100" placeholder="e.g. Sheffield"></div>
+<div class="field"><label for="postcode">Postcode (optional)</label><input id="postcode" name="postcode" autocomplete="postal-code" maxlength="20" placeholder="e.g. S1 2BP"></div>
+</div>
+<button class="btn" id="workspaceButton" type="submit">Create Madrasah workspace</button>
+</form>
+</div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="notice"><strong>Early access testing:</strong> This page connects to the Madani Qaida Quest Supabase project. Test with an email address you control. Do not enter student information here. Student accounts, staff invitations, safeguarding processes and the privacy/terms documents still need to be completed and tested before a public launch.</div>
+</section>
+<div style="text-align:center"><a class="back" href="madani-qaida-quest-teacher-portal-v1.html">← Back to Teacher Portal</a></div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Browser-safe Supabase project URL and publishable key. Never put a secret/service_role key here.
+const SUPABASE_URL = 'https://hedvsfuqcyusuoaybsdt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_vIEBUp64Nvt_nyWgfYN8sA__C_651Bw';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+});
+
+const signupStep = document.getElementById('signupStep');
+const workspaceStep = document.getElementById('workspaceStep');
+const statusBox = document.getElementById('status');
+const signupButton = document.getElementById('signupButton');
+const workspaceButton = document.getElementById('workspaceButton');
+
+function showStatus(message, kind = 'info') {
+  statusBox.textContent = message;
+  statusBox.className = 'status' + (kind === 'error' ? ' error' : kind === 'success' ? ' success' : '');
+  statusBox.style.display = 'block';
+}
+function showWorkspace(email) {
+  signupStep.classList.remove('active');
+  workspaceStep.classList.add('active');
+  document.getElementById('signedEmail').textContent = 'Signed in as ' + email;
+}
+function friendlyError(error) {
+  const msg = (error && error.message) ? error.message : 'Something went wrong. Please try again.';
+  if (/already registered|already exists/i.test(msg)) return 'An account may already exist for this email. Try signing in from the Teacher Portal, or use password recovery if available.';
+  if (/rate limit|too many/i.test(msg)) return 'Too many attempts. Please wait a little while before trying again.';
+  return msg;
+}
+
+async function refreshView() {
+  const { data: { session }, error } = await supabase.auth.getSession();
+  if (error) showStatus(friendlyError(error), 'error');
+  if (session?.user) {
+    showWorkspace(session.user.email || 'your verified email');
+    showStatus('Your teacher account is signed in. Complete the Madrasah details below to create its workspace.', 'success');
+  }
+}
+
+// Create teacher auth account. Email confirmation is enabled in the Supabase project.
+document.getElementById('signupForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const fullName = document.getElementById('fullname').value.trim();
+  const role = document.getElementById('role').value;
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm').value;
+  if (password !== confirm) { showStatus('Your passwords do not match. Please check and try again.', 'error'); document.getElementById('confirm').focus(); return; }
+  if (password.length < 12) { showStatus('Please use a password with at least 12 characters.', 'error'); return; }
+  signupButton.disabled = true;
+  signupButton.textContent = 'Creating account…';
+  statusBox.style.display = 'none';
+  try {
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: redirectTo,
+        data: { full_name: fullName, declared_role: role }
+      }
+    });
+    if (error) throw error;
+    if (data.session) {
+      showWorkspace(data.user?.email || email);
+      showStatus('Teacher account created and signed in. Now enter your Madrasah details to create its workspace.', 'success');
+    } else {
+      showStatus('Your teacher account request has been submitted. Check your inbox (and junk folder) for the Supabase verification email. Open its link in this browser. After verification, this page will let you create your Madrasah workspace. You may need to enter the Madrasah details again.', 'success');
+      document.getElementById('password').value = '';
+      document.getElementById('confirm').value = '';
+      signupButton.textContent = 'Verification email sent';
+    }
+  } catch (error) {
+    showStatus(friendlyError(error), 'error');
+    signupButton.disabled = false;
+    signupButton.textContent = 'Create teacher account';
+  }
+});
+
+// The SQL RPC creates the workspace and makes the signed-in teacher its owner.
+document.getElementById('workspaceForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const name = document.getElementById('madrasah').value.trim();
+  const town = document.getElementById('town').value.trim();
+  const postcode = document.getElementById('postcode').value.trim();
+  workspaceButton.disabled = true;
+  workspaceButton.textContent = 'Creating workspace…';
+  statusBox.style.display = 'none';
+  try {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!user) throw new Error('Your session is not available. Please sign in again from the Teacher Portal.');
+    const { data, error } = await supabase.rpc('create_madrasah', {
+      p_name: name,
+      p_town: town,
+      p_postcode: postcode || null
+    });
+    if (error) throw error;
+    showStatus('Your Madrasah workspace has been created successfully. Your teacher account is its owner. Workspace ID: ' + data + '. Keep this page for now; the teacher dashboard and invitation features are the next development steps.', 'success');
+    workspaceButton.textContent = 'Workspace created';
+  } catch (error) {
+    showStatus(friendlyError(error), 'error');
+    workspaceButton.disabled = false;
+    workspaceButton.textContent = 'Create Madrasah workspace';
+  }
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (session?.user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')) {
+    showWorkspace(session.user.email || 'your verified email');
+    if (event === 'SIGNED_IN') showStatus('Email verification/sign-in detected. Enter your Madrasah details to create its workspace.', 'success');
+  }
+});
+refreshView();
+</script>
+</body>
+</html>
