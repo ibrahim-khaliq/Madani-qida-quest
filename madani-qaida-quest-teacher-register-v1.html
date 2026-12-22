@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register your Madrasah | Madani Qaida Quest</title>
+<style>
+:root{--navy:#123d70;--blue:#1c5b9b;--gold:#d5a638;--ink:#18324d;--muted:#64748b;--line:#d9e5f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf4ff,#fff8e7);padding:24px 16px}
+.wrap{width:min(100%,720px);margin:0 auto}.brand{text-align:center;margin:8px 0 22px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--navy);color:white;font-size:29px;box-shadow:0 8px 24px #123d7025}.brand h1{margin:11px 0 4px;color:var(--navy);font-size:clamp(1.65rem,5vw,2.2rem)}.brand p{margin:0;color:var(--muted)}
+.panel{background:#ffffffed;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 48px #173e6815}.panel h2{margin:0 0 7px;color:var(--navy)}.intro{color:var(--muted);line-height:1.5;margin:0 0 22px}.section{margin:23px 0 12px;color:var(--navy);font-size:1rem;border-bottom:1px solid #e8eef5;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.field.full{grid-column:1/-1}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px}input,select{width:100%;border:1.5px solid #cbd8e6;border-radius:11px;padding:12px 13px;font:inherit;background:white;color:var(--ink);min-height:47px}input:focus,select:focus{outline:3px solid #d5a63855;border-color:var(--blue)}.hint{font-size:.78rem;color:var(--muted);margin:5px 0 0;line-height:1.4}.check{display:flex;gap:10px;align-items:flex-start;font-size:.87rem;line-height:1.45;color:var(--ink);margin:18px 0}.check input{width:18px;height:18px;min-height:18px;margin-top:2px;flex:0 0 auto}.btn{width:100%;border:0;border-radius:12px;background:var(--navy);color:white;padding:14px 18px;font:700 1rem system-ui;cursor:pointer}.btn:hover{background:var(--blue)}.notice{margin-top:17px;padding:13px 15px;border-radius:13px;background:#fff6dc;border:1px solid #ead59b;color:#6b5420;font-size:.86rem;line-height:1.5}.back{display:inline-block;margin-top:18px;color:var(--blue);text-decoration:none;font-weight:650}.back:hover{text-decoration:underline}.status{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#eef5ff;color:#174575;font-size:.9rem;line-height:1.45}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><div class="mark">🏫</div><h1>Register your Madrasah</h1><p>Join the Madani Qaida Quest learning community</p></header>
+<section class="panel">
+<h2>Create a teacher account</h2>
+<p class="intro">Set up your Madrasah workspace. You can invite other teachers and organise your students once the secure account system is connected.</p>
+<form id="registerForm">
+<h3 class="section">Madrasah details</h3>
+<div class="grid">
+<div class="field full"><label for="madrasah">Madrasah / Mosque name *</label><input id="madrasah" name="madrasah" autocomplete="organization" required placeholder="e.g. Madrasah Tul Madinah"></div>
+<div class="field"><label for="town">Town or city *</label><input id="town" name="town" autocomplete="address-level2" required placeholder="e.g. Sheffield"></div>
+<div class="field"><label for="postcode">Postcode (optional)</label><input id="postcode" name="postcode" autocomplete="postal-code" placeholder="e.g. S1 2BP"></div>
+</div>
+<h3 class="section">Main teacher details</h3>
+<div class="grid">
+<div class="field"><label for="fullname">Full name *</label><input id="fullname" name="fullname" autocomplete="name" required placeholder="Your full name"></div>
+<div class="field"><label for="role">Your role *</label><select id="role" name="role" required><option value="">Choose your role</option><option>Teacher</option><option>Head teacher</option><option>Madrasah administrator</option><option>Imam</option></select></div>
+<div class="field full"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><p class="hint">We'll use this for account verification and important account messages.</p></div>
+<div class="field"><label for="password">Password *</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters"><p class="hint">Use at least 12 characters.</p></div>
+<div class="field"><label for="confirm">Confirm password *</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" required placeholder="Enter password again"></div>
+</div>
+<label class="check"><input type="checkbox" id="agree" required><span>I confirm that I am authorised to register this Madrasah and agree to the platform's terms and privacy notice when they are provided.</span></label>
+<button class="btn" type="submit">Create Madrasah account</button>
+<div class="status" id="status" role="status"></div>
+</form>
+<div class="notice"><strong>Prototype only:</strong> This form is a design preview. It does not create an account, send verification emails or save the details. Do not enter real personal information or passwords here. Secure authentication, data protection and safeguarding controls must be connected before launch.</div>
+</section>
+<div style="text-align:center"><a class="back" href="madani-qaida-quest-teacher-portal-v1.html">← Back to Teacher Portal</a></div>
+</main>
+<script>
+document.getElementById('registerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const p=document.getElementById('password').value, c=document.getElementById('confirm').value, s=document.getElementById('status');
+ s.style.display='block';
+ if(p!==c){s.textContent='Your passwords do not match. Please check and try again.';document.getElementById('confirm').focus();return;}
+ s.textContent='The registration screen is ready for review. Account creation and email verification will work once the secure backend is connected. No details have been saved or sent.';
+});
+</script>
+</body></html>
