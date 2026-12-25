@@ -9,7 +9,17 @@
 <div id="status" class="status">Checking your secure sign-in…</div>
 <section class="panel" id="workspacePanel" hidden><h3>Your Madrasah <span class="pill">Workspace owner</span></h3><div class="meta"><div><small>Madrasah / Mosque</small><strong id="schoolName">Loading…</strong></div><div><small>Town / City</small><strong id="schoolTown">—</strong></div><div><small>Postcode</small><strong id="schoolPostcode">—</strong></div></div></section>
 <section class="panel"><h3>Workspace overview</h3><div class="stats"><div class="stat"><small>Classes</small><b id="classCount">—</b></div><div class="stat"><small>Students</small><b id="studentCount">—</b></div></div></section>
-<section class="panel"><h3>Manage your Madrasah</h3><div class="actions"><div class="action"><b>📚 Classes</b><span>Class creation and teacher assignment are coming next.</span></div><div class="action"><b>👩‍🎓 Students</b><span>Secure student accounts and PIN management are not enabled yet.</span></div><div class="action"><b>🤝 Staff</b><span>Teacher invitations and staff permissions are coming next.</span></div></div></section>
+<section class="panel" id="classesPanel" hidden>
+<h3>📚 Class management</h3>
+<p class="intro">Create classes for your Madrasah and view the classes you are permitted to manage.</p>
+<form id="classForm">
+<div class="field"><label for="className">New class name</label><input id="className" maxlength="100" required placeholder="e.g. Beginners – Monday"></div>
+<button class="btn" id="createClassButton" type="submit">Create class</button>
+</form>
+<div id="classStatus" class="status" style="display:none;margin-top:12px" role="status" aria-live="polite"></div>
+<div id="classList" style="margin-top:18px"></div>
+</section>
+<section class="panel"><h3>Manage your Madrasah</h3><div class="actions"><div class="action"><b>📚 Classes</b><span>Class creation is available above. Teacher invitations are coming next.</span></div><div class="action"><b>👩‍🎓 Students</b><span>Student accounts and PIN management are not enabled yet.</span></div><div class="action"><b>🤝 Staff</b><span>Teacher invitations and staff permissions are coming next.</span></div></div></section>
 <div class="notice"><strong>Early access and safeguarding:</strong> This dashboard currently shows your signed-in account and workspace information only. Class and student management are not enabled. Do not enter or upload children's personal information until safeguarding, privacy, access controls and the complete student-account process have been reviewed and tested.</div>
 <a class="back" href="madani-qaida-quest-teacher-portal-v1.html">← Teacher Portal</a>
 </main>
@@ -18,13 +28,18 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const supabase=createClient('https://hedvsfuqcyusuoaybsdt.supabase.co','sb_publishable_vIEBUp64Nvt_nyWgfYN8sA__C_651Bw',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const status=document.getElementById('status');
 function fail(message){status.textContent=message;status.className='status error';}
+let activeSchoolId=null; let currentUserId=null; let currentRole='teacher';
+function classMessage(message,isError=false){const el=document.getElementById('classStatus');el.textContent=message;el.className='status'+(isError?' error':'');el.style.display='block';}
+function renderClasses(rows){const host=document.getElementById('classList');host.replaceChildren();if(!rows.length){host.textContent='No classes have been created yet.';return;}rows.forEach(item=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e3edf6';const name=document.createElement('strong');name.textContent=item.name||'Unnamed class';row.appendChild(name);if(currentRole==='owner'||currentRole==='admin'){const del=document.createElement('button');del.type='button';del.textContent='Delete';del.className='logout';del.addEventListener('click',async()=>{if(!confirm('Delete this class? Students may be linked to it, so deletion can be blocked by database constraints.'))return;del.disabled=true;const {error}=await supabase.from('classes').delete().eq('id',item.id).eq('madrasah_id',activeSchoolId);if(error){classMessage(error.message,true);del.disabled=false;return;}classMessage('Class deleted.');await loadClasses();});row.appendChild(del);}host.appendChild(row);});}
+async function loadClasses(){const {data,error}=await supabase.from('classes').select('id,name,teacher_id,created_at').eq('madrasah_id',activeSchoolId).order('created_at',{ascending:true});if(error){classMessage('Could not load classes: '+error.message,true);return;}renderClasses(data||[]);document.getElementById('classCount').textContent=String((data||[]).length);}
+document.getElementById('classForm').addEventListener('submit',async event=>{event.preventDefault();const name=document.getElementById('className').value.trim();if(!name)return;const button=document.getElementById('createClassButton');button.disabled=true;button.textContent='Creating…';try{const {error}=await supabase.from('classes').insert({madrasah_id:activeSchoolId,name,teacher_id:currentUserId});if(error)throw error;document.getElementById('className').value='';classMessage('Class created successfully.');await loadClasses();}catch(error){classMessage(error.message||'Could not create class.',true);}finally{button.disabled=false;button.textContent='Create class';}});
 async function start(){
  try{
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError)throw authError;
   if(!user){location.replace('teacher-login.html');return;}
   status.textContent='Signed in as '+(user.email||'teacher')+'. Loading your Madrasah workspace…';
-  const {data:members,error:memberError}=await supabase.from('madrasah_members').select('madrasah_id, role').eq('user_id',user.id);
+  currentUserId=user.id; const {data:members,error:memberError}=await supabase.from('madrasah_members').select('madrasah_id, role').eq('user_id',user.id);
   if(memberError)throw memberError;
   if(!members||members.length===0){status.textContent='Your account is signed in, but no Madrasah membership was found. Please return to registration or contact the project administrator.';return;}
   const ids=[...new Set(members.map(m=>m.madrasah_id).filter(Boolean))];
@@ -36,12 +51,14 @@ async function start(){
   document.getElementById('schoolTown').textContent=school.town||'—';
   document.getElementById('schoolPostcode').textContent=school.postcode||'Not provided';
   document.getElementById('workspacePanel').hidden=false;
+  activeSchoolId=school.id; const ownMembership=members.find(m=>m.madrasah_id===school.id); currentRole=ownMembership?.role||'teacher'; document.getElementById('classesPanel').hidden=false;
   const {count:classes,error:classError}=await supabase.from('classes').select('id',{count:'exact',head:true}).eq('madrasah_id',school.id);
   const {count:students,error:studentError}=await supabase.from('students').select('id',{count:'exact',head:true}).eq('madrasah_id',school.id);
   if(classError||studentError){document.getElementById('classCount').textContent='—';document.getElementById('studentCount').textContent='—';}
   else{document.getElementById('classCount').textContent=String(classes??0);document.getElementById('studentCount').textContent=String(students??0);}
   status.textContent='You are securely signed in as '+(user.email||'teacher')+'. Your workspace is connected.';
   status.className='status';
+  await loadClasses();
  }catch(error){fail(error?.message||'Could not load your dashboard. Please refresh or sign in again.');}
 }
 document.getElementById('logout').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){fail(error.message);return;}location.href='teacher-login.html';});
