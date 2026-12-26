@@ -94,7 +94,7 @@ async function start(){
   else{document.getElementById('classCount').textContent=String(classes??0);document.getElementById('studentCount').textContent=String(students??0);}
   status.textContent='You are securely signed in as '+(user.email||'teacher')+'. Your workspace is connected.';
   status.className='status';
-  await loadClasses(); await refreshStudentClasses(); await loadStudents();
+  await loadClasses(); await refreshStudentClasses(); await loadStudents(); await refreshProgressStudents();
  }catch(error){fail(error?.message||'Could not load your dashboard. Please refresh or sign in again.');}
 }
 document.getElementById('logout').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){fail(error.message);return;}location.href='teacher-login.html';});
